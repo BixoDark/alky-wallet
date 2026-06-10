@@ -1,53 +1,105 @@
 document.addEventListener('DOMContentLoaded', () => {
+    let contadorContactos = 3;
+
+    // Referencias a los elementos que YA EXISTEN en tu HTML original
+    const inputBuscar = document.getElementById('buscar-contacto');
+    const btnBuscar = document.getElementById('button-search');
+    const btnTransfer = document.getElementById('button-transfer');
     const formNuevoContacto = document.getElementById('form-nuevo-contacto');
-    const btnTransferir = document.getElementById('button-transfer');
+    const modalContacto = document.getElementById('modal-contacto');
+    
+    // Seleccionamos la lista (ul) original
     const listaContactos = document.querySelector('.list-group');
-    let contadorContactos = 3; 
 
-    // Lógica para agregar contacto (solo visual)
-    if (formNuevoContacto) {
-        formNuevoContacto.addEventListener('submit', function() {
-            const nombre = document.getElementById('nuevo-nombre').value;
-            const cbu = document.getElementById('nuevo-cbu').value;
-            const alias = document.getElementById('nuevo-alias').value;
-            const banco = document.getElementById('nuevo-banco').value;
+    // Regla 4.1: Ocultar botón transferir al inicio
+    btnTransfer.style.display = 'none';
 
-            const li = document.createElement('li');
-            li.className = 'list-group-item';
-            const radioId = 'radioContacto' + contadorContactos;
-            
-            li.innerHTML = `
-                <input class="form-check-input me-1" type="radio" name="contacto-seleccionado" value="${contadorContactos}" id="${radioId}" required>
-                <label class="form-check-label" for="${radioId}">
-                    ${nombre} CBU: ${cbu}, Alias: ${alias}, Banco: ${banco}
-                </label>
-            `;
+    // ==========================================
+    // REGLA 2: Validar y agregar el nuevo contacto
+    // ==========================================
+    formNuevoContacto.addEventListener('submit', (event) => {
+        event.preventDefault();
 
-            listaContactos.appendChild(li);
-            contadorContactos++;
-            formNuevoContacto.reset();
+        const nombre = document.getElementById('nuevo-nombre').value.trim();
+        const cbu = document.getElementById('nuevo-cbu').value.trim();
+        const alias = document.getElementById('nuevo-alias').value.trim();
+        const banco = document.getElementById('nuevo-banco').value.trim();
+
+        const regexCBU = /^[0-9]{8,22}$/;
+        if (!regexCBU.test(cbu)) {
+            alert("Error: El número de CBU es inválido. Debe contener solo números (mínimo 8 dígitos).");
+            return;
+        }
+
+        const radioId = 'radioContacto' + contadorContactos;
+        const nuevoLi = document.createElement('li');
+        nuevoLi.className = 'list-group-item';
+        nuevoLi.innerHTML = `
+            <input class="form-check-input me-1 radio-contacto" type="radio" name="contacto-seleccionado" value="${nombre}" id="${radioId}" required>
+            <label class="form-check-label w-100" for="${radioId}">
+                ${nombre} CBU: ${cbu}, Alias: ${alias}, Banco: ${banco}
+            </label>
+        `;
+
+        listaContactos.appendChild(nuevoLi);
+        contadorContactos++;
+        formNuevoContacto.reset();
+        modalContacto.close(); // Cierra el modal nativo de tu HTML
+    });
+
+    // ==========================================
+    // REGLA 3: Búsqueda en la agenda
+    // ==========================================
+    const realizarBusqueda = () => {
+        const termino = inputBuscar.value.toLowerCase();
+        const items = listaContactos.querySelectorAll('li');
+
+        items.forEach(item => {
+            const texto = item.textContent.toLowerCase();
+            if (texto.includes(termino)) {
+                item.style.display = '';
+            } else {
+                item.style.display = 'none';
+            }
         });
-    }
+    };
 
-    if (btnTransferir) {
-        btnTransferir.addEventListener('click', () => {
-            const contactoSeleccionado = document.querySelector('input[name="contacto-seleccionado"]:checked');
+    btnBuscar.addEventListener('click', realizarBusqueda);
+    inputBuscar.addEventListener('keyup', realizarBusqueda);
 
-            if (!contactoSeleccionado) {
-                alert("Por favor, selecciona un contacto de la lista para enviar dinero.");
-                return;
-            }
+    // ==========================================
+    // REGLA 4: Mostrar botón "Enviar dinero"
+    // ==========================================
+    listaContactos.addEventListener('change', (event) => {
+        if (event.target.name === 'contacto-seleccionado') {
+            btnTransfer.style.display = 'block';
+        }
+    });
 
-            const montoIngresado = prompt("¿Cuánto dinero deseas transferir?");
-            if (montoIngresado === null || montoIngresado.trim() === "") return;
+    // ==========================================
+    // REGLA 5: Lógica de transferencia CON nucleo.js
+    // ==========================================
+    btnTransfer.addEventListener('click', () => {
+        const seleccionado = document.querySelector('input[name="contacto-seleccionado"]:checked');
+        if (!seleccionado) return;
 
-            const monto = parseFloat(montoIngresado);
+        // Extraer el nombre desde el label original para mostrarlo en el mensaje
+        const label = document.querySelector(`label[for="${seleccionado.id}"]`);
+        const textoLabel = label.textContent.trim();
+        // Cortamos el texto hasta donde dice "CBU" para tener solo el nombre
+        const nombreDestinatario = textoLabel.split('CBU')[0].trim();
 
-            if (isNaN(monto) || monto <= 0) {
-                alert("Monto inválido. Ingresa un valor mayor a 0.");
-                return;
-            }
+        const montoIngresado = prompt(`¿Cuánto dinero deseas transferir a ${nombreDestinatario}?`);
+        if (!montoIngresado || montoIngresado.trim() === "") return;
 
+        const monto = parseFloat(montoIngresado);
+        if (isNaN(monto) || monto <= 0) {
+            alert("Monto inválido. Ingresa un valor mayor a 0.");
+            return;
+        }
+
+        // --- AQUÍ ESTÁ LA CONEXIÓN INTACTA CON TU NUCLEO.JS ---
+        if (typeof GestorBilletera !== 'undefined') {
             let saldoActual = GestorBilletera.obtenerSaldo();
 
             if (monto > saldoActual) {
@@ -56,11 +108,17 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             let nuevoSaldo = saldoActual - monto;
-            
             GestorBilletera.actualizarSaldo(nuevoSaldo);
-            GestorBilletera.registrarTransaccion("Transferencia enviada", -monto);
+            GestorBilletera.registrarTransaccion(`Transferencia enviada a ${nombreDestinatario}`, -monto);
 
-            alert(`¡Transferencia exitosa!\nHas enviado $${monto}.\nTu nuevo saldo es de $${nuevoSaldo}.`);
-        });
-    }
+            alert(`¡Transferencia Exitosa!\nHas enviado $${monto} a ${nombreDestinatario}.\nTu nuevo saldo es de $${nuevoSaldo}.`);
+        } else {
+            // Un respaldo por si nucleo.js no carga
+            alert(`¡Transferencia Exitosa (Simulada)!\nHas enviado $${monto} a ${nombreDestinatario}.`);
+        }
+
+        // Reiniciar la selección
+        seleccionado.checked = false;
+        btnTransfer.style.display = 'none';
+    });
 });

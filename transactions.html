@@ -11,10 +11,11 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
     integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous" defer>
-    </script>
+  </script>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
 
   <script src="assets/js/nucleo.js" defer></script>
-
   <script src="assets/js/transactions.js" defer></script>
 
   <link rel="stylesheet" href="css/style.css">
@@ -47,6 +48,18 @@
 
     <section class="row justify-content-center">
       <div class="col-12 col-md-8 col-lg-6">
+        
+        <div class="mb-3">
+            <label for="filtro-tipo" class="form-label text-muted fw-medium">Filtrar por tipo de movimiento:</label>
+            <select id="filtro-tipo" class="form-select border-primary shadow-sm">
+                <option value="todas" selected>Mostrar Todas</option>
+                <option value="compra">Compras</option>
+                <option value="deposito">Depósitos</option>
+                <option value="transferencia_recibida">Transferencias Recibidas</option>
+                <option value="transferencia_enviada">Transferencias Enviadas</option>
+            </select>
+        </div>
+
         <ul class="list-group shadow-sm">
           <li class="list-group-item list-group-item-danger d-flex justify-content-between align-items-center">
             Compra en línea <span>-$50.00</span>
@@ -54,23 +67,11 @@
           <li class="list-group-item list-group-item-success d-flex justify-content-between align-items-center">
             Depósito <span>+$100.00</span>
           </li>
-          <li class="list-group-item list-group-item-success d-flex justify-content-between align-items-center">
-            Transferencia recibida <span>+$75.00</span>
-          </li>
-          <li class="list-group-item list-group-item-danger d-flex justify-content-between align-items-center">
-            Compra en línea <span>-$5,550.00</span>
-          </li>
-          <li class="list-group-item list-group-item-success d-flex justify-content-between align-items-center">
-            Depósito misma cuenta <span>+$10,500.00</span>
-          </li>
-          <li class="list-group-item list-group-item-success d-flex justify-content-between align-items-center">
-            Transferencia recibida <span>+$7,575.00</span>
-          </li>
         </ul>
+
       </div>
     </section>
   </main>
 
 </body>
-
 </html>

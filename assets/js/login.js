@@ -1,30 +1,45 @@
+$(document).ready(function () {
 
-const formLoginEl = document.getElementById("formLogin");
-
-
-function validarCredenciales(email, password) {
-  const emailDB = "usuario@gmail.com";
-  const passwordDB = "123456"; // se utiliza const para mayor seguridad en la web.
-
-  if (email === emailDB && password === passwordDB) {
-    alert("Credenciales correctas, gracias por inciar sesión!");
-    location.href = "menu.html";
-
-  }
-  else {
-    alert("Credenciales incorrectas, vuelva a intentar!");
+  // Función para inyectar alertas de Bootstrap en el DOM
+  function mostrarAlerta(mensaje, tipo) {
+    const alertaHTML = `
+      <div class="alert alert-${tipo} alert-dismissible fade show shadow-sm" role="alert">
+        ${mensaje}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    `;
+    // Reemplaza cualquier alerta anterior por la nueva
+    $('#alertContainer').html(alertaHTML);
   }
 
+  function validarCredenciales(email, password) {
+    const emailDB = "usuario@gmail.com";
+    const passwordDB = "123456";
 
-}
+    if (email === emailDB && password === passwordDB) {
+      mostrarAlerta("Credenciales correctas, gracias por iniciar sesión!", "success");
 
-formLoginEl.addEventListener("submit", function (event) {
+      setTimeout(function () {
+        window.location.href = "menu.html";
+      }, 1500);
 
-  event.preventDefault();
+    } else {
+      mostrarAlerta("Credenciales incorrectas, vuelva a intentar!", "danger");
 
-  let email = document.getElementById("email").value;
-  let password = document.getElementById("password").value;
+      $('#password').val('');
+      $('#password').focus();
+    }
+  }
 
-  validarCredenciales(email, password);
+  // Uso de jQuery para manejar el envío del formulario
+  $('#loginForm').submit(function (event) {
+    event.preventDefault();
+
+    // Uso de selectores de jQuery para obtener valores
+    let email = $('#email').val();
+    let password = $('#password').val();
+
+    validarCredenciales(email, password);
+  });
 
 });

@@ -9,14 +9,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
     integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous" defer>
-    </script>
-
   <link rel="stylesheet" href="/css/style.css">
-
-  <!--Se añade js con funciones de inicio de secion.-->
-  <script src="assets/js/login.js" defer></script>
 </head>
 
 <body>
@@ -45,6 +38,8 @@
           <div class="card shadow-sm border-light-subtle p-4 rounded-3">
             <h2 class="fs-4 fw-bold text-center mb-4 text-secondary">Inicio de Sesión</h2>
 
+            <div id="alertContainer"></div>
+
             <form id="formLogin">
               <div class="mb-3">
                 <label for="email" class="form-label text-muted fw-medium">Introduce tu Email:</label>
@@ -68,6 +63,15 @@
       </div>
     </section>
   </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+    integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous">
+    </script>
+
+  <script src="assets/js/login.js"></script>
 
 </body>
 

@@ -7,9 +7,7 @@
   <title>Alky-Wallet - Envío De Dinero</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
     integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-  <link rel="stylesheet" href="css/style.css">
-  <!--se agrega archivo central js-->
-  <script src="assets/js/nucleo.js" defer></script>
+  <script src="assets/js/nucleo.js"></script>
   <script src="assets/js/sendmoney.js" defer></script>
 </head>
 
@@ -39,62 +37,72 @@
 
     <section class="container mt-2 mb-5">
       <div class="row justify-content-center">
-        <div class="col-12 col-sm-8 col-md-6 col-lg-4">
+        <div class="col-12 col-sm-8 col-md-8 col-lg-6">
           <div class="card shadow-sm border-light-subtle p-4 rounded-3">
 
-            <form>
+            <form id="form-buscar">
               <div class="mb-3">
                 <label for="buscar-contacto" class="form-label text-muted fw-medium">Buscar Contacto</label>
-                <input type="text" id="buscar-contacto" class="form-control mb-2"
-                  placeholder="Ingrese un Nombre o Alias" aria-label="buscar contacto">
-                <button class="btn btn-primary" type="button" id="button-search" style="background-color: #0a58ca;">
-                  Buscar
-                </button>
+                <div class="d-flex gap-2">
+                  <input type="text" id="buscar-contacto" class="form-control" placeholder="Ingrese un Nombre o Alias"
+                    aria-label="buscar contacto">
+                  <button class="btn btn-primary" type="button" id="button-search"
+                    style="background-color: #0a58ca; border-color: #0a58ca;">
+                    Buscar
+                  </button>
+                </div>
               </div>
             </form>
 
             <div class="mb-3">
-              <ul class="list-group mb-3">
-                <li class="list-group-item">
-                  <input class="form-check-input me-1" type="radio" name="contacto-seleccionado" value="1"
-                    id="firstRadio" required>
-                  <label class="form-check-label" for="firstRadio">John Doe CBU: 123456789, Alias: john.doe, Banco: ABC Bank</label>
+              <ul class="list-group mb-3" id="lista-contactos">
+                <li class="list-group-item contacto-item">
+                  <input class="form-check-input me-1 radio-contacto" type="radio" name="contacto-seleccionado"
+                    value="John Doe" id="firstRadio" required>
+                  <label class="form-check-label w-100" for="firstRadio"><strong>John Doe</strong><br> CBU: 123456789,
+                    Alias: john.doe, Banco: ABC Bank</label>
                 </li>
-                <li class="list-group-item">
-                  <input class="form-check-input me-1" type="radio" name="contacto-seleccionado" value="2"
-                    id="secondRadio" required>
-                  <label class="form-check-label" for="secondRadio">Jane Smith CBU: 987654321, Alias: jane.smith, Banco: XYZ Bank</label>
+                <li class="list-group-item contacto-item">
+                  <input class="form-check-input me-1 radio-contacto" type="radio" name="contacto-seleccionado"
+                    value="Jane Smith" id="secondRadio" required>
+                  <label class="form-check-label w-100" for="secondRadio"><strong>Jane Smith</strong><br> CBU:
+                    987654321, Alias: jane.smith, Banco: XYZ Bank</label>
                 </li>
               </ul>
-              
-              <button class="btn btn-primary w-100 mb-2" type="button" id="button-transfer" style="background-color: #0a58ca;">
+
+              <button class="btn btn-primary w-100 mb-2" type="button" id="button-transfer"
+                style="display: none; background-color: #0a58ca; border-color: #0a58ca;">
                 Transferir
               </button>
 
               <button class="btn btn-outline-secondary w-100" type="button" id="button-add-contact"
                 onclick="document.getElementById('modal-contacto').showModal()">
-                Agregar Contacto
+                Agregar Nuevo Contacto
               </button>
-            </div> </div>
+            </div>
+
+            <div id="mensaje-confirmacion"></div>
+
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-<dialog id="modal-contacto" class="rounded-3 border-0 p-4 shadow" style="width: 90%; max-width: 400px;">
+  <dialog id="modal-contacto" class="rounded-3 border-0 p-4 shadow" style="width: 90%; max-width: 400px;">
     <div class="text-end">
       <button type="button" class="btn-close" aria-label="Close"
         onclick="document.getElementById('modal-contacto').close()"></button>
     </div>
     <h3 class="h5 mb-3 text-center">Agregar Nuevo Contacto</h3>
-    <form id="form-nuevo-contacto" method="dialog">
+    <form id="form-nuevo-contacto">
       <div class="mb-3">
         <label for="nuevo-nombre" class="form-label text-muted small fw-medium">Nombre y Apellido</label>
         <input type="text" id="nuevo-nombre" class="form-control" placeholder="Ej: Carlos Pérez" required>
       </div>
       <div class="mb-3">
         <label for="nuevo-cbu" class="form-label text-muted small fw-medium">Número de CBU</label>
-        <input type="text" id="nuevo-cbu" class="form-control" placeholder="Número de cuenta" required>
+        <input type="text" id="nuevo-cbu" class="form-control" placeholder="Mínimo 8 números" required>
       </div>
       <div class="mb-3">
         <label for="nuevo-alias" class="form-label text-muted small fw-medium">Alias</label>
@@ -104,13 +112,15 @@
         <label for="nuevo-banco" class="form-label text-muted small fw-medium">Nombre del Banco</label>
         <input type="text" id="nuevo-banco" class="form-control" placeholder="Ej: Banco ABC" required>
       </div>
-      <button type="submit" class="btn btn-primary w-100" style="background-color: #0a58ca;">
+      <button type="submit" class="btn btn-primary w-100" style="background-color: #0a58ca; border-color: #0a58ca;">
         Guardar Contacto
       </button>
     </form>
   </dialog>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
 </body>
+
 </html>
