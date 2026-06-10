@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<<<<<<< HEAD
+  <title>Alky-Wallet - Depósitos</title>
+=======
+  <title>Alki-Wallet - Depósitos</title>
+>>>>>>> 9fb21cc09667186cbbe61ec1e42f4d2793ef6a00
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous" defer>
+    </script>
+
+  <link rel="stylesheet" href="css/style.css">
+  <!--se agrega menu.js para modificar saldo-->
+  <script src="assets/js/menu.js" defer></script>
+  <!--se agrega js para realizar acciones de deposito-->
+  <script src="assets/js/deposit.js" defer></script>
+
+
+</head>
+
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #0a58ca;">
+    <div class="container">
+<<<<<<< HEAD
+      <a class="navbar-brand" href="/index.html">Alky-Wallet</a>
+=======
+      <a class="navbar-brand" href="/index.html">Alki-Wallet</a>
+>>>>>>> 9fb21cc09667186cbbe61ec1e42f4d2793ef6a00
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
+        aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+        <div class="navbar-nav">
+          <a class="nav-link" href="/menu.html">Inicio</a>
+          <a class="nav-link" href="/transactions.html">Transacciones</a>
+          <a class="nav-link" href="/sendmoney.html">Envío de dinero</a>
+          <a class="nav-link active" aria-current="page" href="/deposit.html">Ingresar Dinero</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="py-5">
+      <h1 class="text-body-emphasis text-center">Ingresar Dinero a la Cuenta</h1>
+    </header>
+
+    <section class="container mb-5">
+      <div class="row justify-content-center">
+        <div class="col-12 col-sm-9 col-md-7 col-lg-5">
+          <div class="card shadow-sm border-light-subtle p-4 rounded-3">
+            <h2 class="fs-4 fw-bold text-center mb-4 text-secondary">Ingrese un monto</h2>
+
+            <form id="formDeposit">
+              <div class="mb-3">
+                <label for="monto" class="form-label text-muted fw-medium">Ingresa el monto que quieres
+                  depositar:</label>
+                <input type="number" class="form-control py-2" name="monto" id="monto" min="500" step="any"
+                  placeholder="Ej: 5000" required>
+                <div class="form-text text-muted">El monto mínimo para abonar es de $500.</div>
+              </div>
+
+              <button id="abonar" type="submit" class="btn btn-primary w-100 py-2 fw-semibold" style="background-color: #0a58ca;">
+                Abonar
+              </button>
+            </form>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+</body>
+
+</html>
