@@ -1,4 +1,4 @@
-##git staBILLETERA DIGITAL ALKY WALLET.
+## BILLETERA DIGITAL ALKY WALLET.
 
 ## Descripción
 ---------------------------------------------------------------------------

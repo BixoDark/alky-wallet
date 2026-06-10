@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-/* Fondo de pantalla
-=======
 /* Fondo de pantalla*/
->>>>>>> 9fb21cc09667186cbbe61ec1e42f4d2793ef6a00
 body {
   background: url('assets/fondo.svg') no-repeat center center fixed;
   background-size: contain;
