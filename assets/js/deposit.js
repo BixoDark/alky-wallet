@@ -1,20 +1,26 @@
-function depositarSaldo(monto) {
-    const valorTotal = parseFloat(monto.value);
+document.addEventListener('DOMContentLoaded', () => {
+    const formDeposit = document.getElementById("formDeposit");
+    const montoAbonado = document.getElementById("monto");
 
-    if (isNaN(valorTotal) || valorTotal < 0) {
-        return;
+    if (formDeposit) {
+        formDeposit.addEventListener("submit", function (event) {
+            event.preventDefault(); // Evita que la página se recargue
+
+            const valorTotal = parseFloat(montoAbonado.value);
+
+            if (isNaN(valorTotal) || valorTotal < 500) {
+                alert("Por favor, ingresa un monto válido (mínimo $500).");
+                return;
+            }
+            
+            let saldoActual = GestorBilletera.obtenerSaldo();
+            saldoActual += valorTotal;
+
+            GestorBilletera.actualizarSaldo(saldoActual);
+            GestorBilletera.registrarTransaccion("Depósito realizado", valorTotal);
+
+            alert(`¡Depósito exitoso!\nHas ingresado $${valorTotal}.\nTu nuevo saldo es: $${saldoActual}`);
+            montoAbonado.value = ""; // Limpiamos el input
+        });
     }
-
-    let saldoActual = parseFloat(localStorage.getItem("saldo")) || 0;
-
-    saldoActual += valorTotal;
-
-    localStorage.setItem("saldo", saldoActual);
-}
-
-const montoAbonado = document.getElementById("monto");
-const botonAbonar = document.getElementById("abonar");
-
-botonAbonar.addEventListener("click", function () {
-    depositarSaldo(montoAbonado);
 });
