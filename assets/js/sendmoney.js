@@ -1,22 +1,16 @@
 document.addEventListener('DOMContentLoaded', () => {
     let contadorContactos = 3;
 
-    // Referencias a los elementos que YA EXISTEN en tu HTML original
     const inputBuscar = document.getElementById('buscar-contacto');
     const btnBuscar = document.getElementById('button-search');
     const btnTransfer = document.getElementById('button-transfer');
     const formNuevoContacto = document.getElementById('form-nuevo-contacto');
     const modalContacto = document.getElementById('modal-contacto');
     
-    // Seleccionamos la lista (ul) original
     const listaContactos = document.querySelector('.list-group');
 
-    // Regla 4.1: Ocultar botón transferir al inicio
     btnTransfer.style.display = 'none';
 
-    // ==========================================
-    // REGLA 2: Validar y agregar el nuevo contacto
-    // ==========================================
     formNuevoContacto.addEventListener('submit', (event) => {
         event.preventDefault();
 
@@ -44,12 +38,9 @@ document.addEventListener('DOMContentLoaded', () => {
         listaContactos.appendChild(nuevoLi);
         contadorContactos++;
         formNuevoContacto.reset();
-        modalContacto.close(); // Cierra el modal nativo de tu HTML
+        modalContacto.close();
     });
 
-    // ==========================================
-    // REGLA 3: Búsqueda en la agenda
-    // ==========================================
     const realizarBusqueda = () => {
         const termino = inputBuscar.value.toLowerCase();
         const items = listaContactos.querySelectorAll('li');
@@ -67,26 +58,18 @@ document.addEventListener('DOMContentLoaded', () => {
     btnBuscar.addEventListener('click', realizarBusqueda);
     inputBuscar.addEventListener('keyup', realizarBusqueda);
 
-    // ==========================================
-    // REGLA 4: Mostrar botón "Enviar dinero"
-    // ==========================================
     listaContactos.addEventListener('change', (event) => {
         if (event.target.name === 'contacto-seleccionado') {
             btnTransfer.style.display = 'block';
         }
     });
 
-    // ==========================================
-    // REGLA 5: Lógica de transferencia CON nucleo.js
-    // ==========================================
     btnTransfer.addEventListener('click', () => {
         const seleccionado = document.querySelector('input[name="contacto-seleccionado"]:checked');
         if (!seleccionado) return;
 
-        // Extraer el nombre desde el label original para mostrarlo en el mensaje
         const label = document.querySelector(`label[for="${seleccionado.id}"]`);
         const textoLabel = label.textContent.trim();
-        // Cortamos el texto hasta donde dice "CBU" para tener solo el nombre
         const nombreDestinatario = textoLabel.split('CBU')[0].trim();
 
         const montoIngresado = prompt(`¿Cuánto dinero deseas transferir a ${nombreDestinatario}?`);
@@ -98,7 +81,6 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // --- AQUÍ ESTÁ LA CONEXIÓN INTACTA CON TU NUCLEO.JS ---
         if (typeof GestorBilletera !== 'undefined') {
             let saldoActual = GestorBilletera.obtenerSaldo();
 
@@ -113,11 +95,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
             alert(`¡Transferencia Exitosa!\nHas enviado $${monto} a ${nombreDestinatario}.\nTu nuevo saldo es de $${nuevoSaldo}.`);
         } else {
-            // Un respaldo por si nucleo.js no carga
             alert(`¡Transferencia Exitosa (Simulada)!\nHas enviado $${monto} a ${nombreDestinatario}.`);
         }
 
-        // Reiniciar la selección
         seleccionado.checked = false;
         btnTransfer.style.display = 'none';
     });

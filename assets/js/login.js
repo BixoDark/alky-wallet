@@ -1,6 +1,5 @@
 $(document).ready(function () {
 
-  // Función para inyectar alertas de Bootstrap en el DOM
   function mostrarAlerta(mensaje, tipo) {
     const alertaHTML = `
       <div class="alert alert-${tipo} alert-dismissible fade show shadow-sm" role="alert">
@@ -8,7 +7,6 @@ $(document).ready(function () {
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
       </div>
     `;
-    // Reemplaza cualquier alerta anterior por la nueva
     $('#alertContainer').html(alertaHTML);
   }
 
@@ -31,11 +29,9 @@ $(document).ready(function () {
     }
   }
 
-  // Uso de jQuery para manejar el envío del formulario
   $('#loginForm').submit(function (event) {
     event.preventDefault();
 
-    // Uso de selectores de jQuery para obtener valores
     let email = $('#email').val();
     let password = $('#password').val();
 

@@ -14,13 +14,13 @@ $(document).ready(function () {
     }
 
     $('#formDeposit').submit(function (event) {
-        event.preventDefault(); // Evita que la página se recargue
+        event.preventDefault();
 
         const valorTotal = parseFloat($('#monto').val());
 
         if (isNaN(valorTotal) || valorTotal < 500) {
             mostrarAlerta("Por favor, ingresa un monto válido (mínimo $500).", "danger");
-            $('#leyenda-deposito').hide(); // Ocultamos la leyenda si hubo error
+            $('#leyenda-deposito').hide();
             return;
         }
         
@@ -34,7 +34,7 @@ $(document).ready(function () {
 
         $('#leyenda-deposito')
             .text(`Se han depositado correctamente: $${valorTotal}`)
-            .fadeIn(); // Lo mostramos con una transición suave
+            .fadeIn();
 
         mostrarAlerta("¡Depósito exitoso! Tu dinero ya está en tu cuenta.", "success");
         
