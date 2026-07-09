@@ -4,6 +4,10 @@
 ---------------------------------------------------------------------------
 **Alky Wallet** es una página de monedero digital (billetera virtual) diseñada para gestionar y visualizar operaciones financieras de manera sencilla y estructurada. Esta aplicación web permite a los usuarios interactuar con diversas funciones bancarias, como revisar su saldo, enviar dinero, hacer depósitos y visualizar su historial de transacciones.
 
+para iniciar sesion solo utilize los siguientes datos:
+usuario     = usuario@gmail.com
+contraseña  = 123456
+
 ## Tecnologías Utilizadas 💻
 ---------------------------------------------------------------------------
 Este proyecto está construido con tecnologías web frontend nativas:
